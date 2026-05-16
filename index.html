@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CustoCerto - Precificação Inteligente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Custo<span>Certo</span></h1>
+        <p>A ferramenta do microempreendedor para cálculo real de custos</p>
+    </header>
+
+    <main class="container">
+        <div class="card" style="margin-bottom: 20px; padding: 15px 30px;">
+    <h3 style="color: #2A4B7C; margin-bottom: 10px; font-size: 1.1rem;">Minhas Receitas Salvas</h3>
+    <div style="display: flex; gap: 10px; align-items: center;">
+        <input type="text" id="nome-receita-salvar" placeholder="Nome para salvar a receita atual" style="max-width: 300px;">
+        <button id="btn-salvar-receita" type="button" style="background-color: #68B0AB; color: white; padding: 10px 15px;">Salvar Receita</button>
+        <span style="color: #8C8A85; margin: 0 10px;">|</span>
+        <select id="select-receitas-salvas" style="max-width: 250px;">
+            <option value="">-- Selecionar uma receita salva --</option>
+        </select>
+        <button id="btn-carrega-receita" type="button" style="background-color: var(--azul-claro); color: var(--azul-escuro); padding: 10px 15px;">Carregar</button>
+    </div>
+</div>
+        <!-- PAGINA 1: CADASTRO DE INGREDIENTES -->
+        <section id="pagina-1" class="card">
+            <h2>1. Registrar Ingredientes da Fornada</h2>
+            <p class="instrucao">Insira os dados de cada ingrediente comprado e quanto você realmente usou nesta receita.</p>
+            
+            <form id="form-ingrediente" class="grid-form">
+                <div class="campo">
+                    <label for="nome">Nome do Ingrediente</label>
+                    <input type="text" id="nome" placeholder="Ex: Leite em Pó" required>
+                </div>
+                <div class="campo">
+                    <label for="preco-pacote">Preço do Pacote (R$)</label>
+                    <input type="number" id="preco-pacote" step="0.01" placeholder="Ex: 30.00" required>
+                </div>
+                <div class="campo">
+                     <label for="qtd-pacotes">Quantidade de Pacotes</label>
+                         <input type="number" id="qtd-pacotes" value="1" min="1" required>
+                </div>
+                <div class="campo">
+                    <label for="peso-pacote">Peso/Vol. do Pacote</label>
+                    <input type="number" id="peso-pacote" placeholder="Ex: 1000" required>
+                </div>
+                <div class="campo">
+                    <label for="peso-usado">Quantidade Usada</label>
+                    <input type="number" id="peso-usado" placeholder="Ex: 350" required>
+                </div>
+                <div class="campo-unidade">
+                    <label for="unidade-medida">Medida</label>
+                    <select id="unidade-medida">
+                        <option value="g">Gramas (g)</option>
+                        <option value="ml">Mililitros (ml)</option>
+                        <option value="kg">Quilos (kg)</option>
+                        <option value="un">Unidade (un)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-adicionar">Adicionar +</button>
+            </form>
+
+            <div class="tabela-wrapper">
+                <table id="tabela-ingredientes">
+                    <thead>
+                        <tr>
+                            <th>Ingrediente</th>
+                            <th>Compra (Pacote)</th>
+                            <th>Uso na Receita</th>
+                            <th>Custo Real</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Inserido via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="botoes-fluxo">
+                <button id="btn-encerrar" class="btn-principal" disabled>Encerrar Produção</button>
+            </div>
+        </section>
+
+        <!-- PAGINA 2: RENDIMENTO E PRECIFICAÇÃO (INICIALMENTE ESCONDIDA) -->
+        <section id="pagina-2" class="card escondido">
+            <h2>2. Rendimento e Lucratividade</h2>
+            <p class="instrucao">Informe como essa produção foi finalizada para calcular o custo unitário.</p>
+
+            <div class="grid-rendimento">
+                <div class="campo">
+                    <label for="tipo-rendimento">Como você vende este produto?</label>
+                    <select id="tipo-rendimento">
+                        <option value="unidades">Por Unidades Individuais (Trufas, Palhas, etc)</option>
+                        <option value="potes">Por Potes / Copos (Ex: Potes de 150ml)</option>
+                        <option value="peso">Por Peso Inteiro (Ex: Bolo de 2kg)</option>
+                    </select>
+                </div>
+
+                <div class="campo" id="container-qtd-produzida">
+                    <label id="label-qtd" for="qtd-produzida">Quantas unidades renderam?</label>
+                    <input type="number" id="qtd-produzida" placeholder="Ex: 50" min="1">
+                </div>
+            </div>
+
+            <!-- CARDS DE RESUMO VISUAL -->
+            <div class="grid-resumos">
+                <div class="resumo-box compras">
+                    <h3>Total em Compras</h3>
+                    <p id="resumo-compras">R$ 0,00</p>
+                    <span>Dinheiro saído do bolso</span>
+                </div>
+                <div class="resumo-box producao">
+                    <h3>Custo da Produção</h3>
+                    <p id="resumo-producao">R$ 0,00</p>
+                    <span>O que foi gasto na panela</span>
+                </div>
+                <div class="resumo-box unitario">
+                    <h3>Custo por <span id="txt-tipo-unidade">Unidade</span></h3>
+                    <p id="resumo-unitario">R$ 0,00</p>
+                    <span>Custo de fabricação unitário</span>
+                </div>
+            </div>
+
+            <!-- SUGESTÕES DE PREÇO DE VENDA -->
+            <div class="sugestoes-venda">
+                <h3>Sugestões de Preço de Venda</h3>
+                <p class="instrucao">Escolha a margem que melhor se adapta ao seu mercado local:</p>
+                
+                <div class="tabela-wrapper">
+                    <table id="tabela-sugestoes">
+                        <thead>
+                            <tr>
+                                <th>Margem de Lucro</th>
+                                <th>Preço Sugerido</th>
+                                <th>Seu Lucro Líquido</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Inserido via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="botoes-fluxo">
+                <button id="btn-voltar" class="btn-secundario">← Adicionar Mais Ingredientes</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
