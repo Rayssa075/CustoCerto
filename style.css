@@ -271,3 +271,41 @@ td {
 table button:hover {
     background-color: #C81D25 !important;
 }
+/* ==========================================
+   RESPONSIVIDADE: AJUSTES PARA CELULAR (MOBILE)
+   ========================================== */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+        margin: 10px auto;
+    }
+
+    .card div[style*="display: flex"] {
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 12px !important;
+    }
+    
+    .card input[type="text"], 
+    .card select {
+        max-width: 100% !important;
+    }
+
+    .grid-form {
+        grid-template-columns: 1fr !important;
+        gap: 15px;
+    }
+
+    .table-container, table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    button, .btn {
+        width: 100%;
+        padding: 12px !important;
+        font-size: 1rem !important;
+    }
+}
